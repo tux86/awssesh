@@ -1,6 +1,6 @@
 {
   "name": "awssesh",
-  "version": "2.2.3",
+  "version": "2.3.0",
   "description": "Deprecated: succeeded by stayin, a new tool written in Rust (https://github.com/tux86/stayin). AWS SSO credential manager — a terminal dashboard that keeps your pinned profiles' credentials fresh.",
   "keywords": [
     "aws",

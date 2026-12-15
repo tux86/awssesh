@@ -15,6 +15,13 @@ replaced by npm (npx awssesh / npm i -g awssesh).
 * **cli:** remove web UI layer and toolchain ([d6f3f53](https://github.com/tux86/awssesh/commit/d6f3f53eb374f656bf2e3d8b11b55117eaa86bdb))
 * drop dead web eslint block, fix CONTRIBUTING, harden ~/.aws writes ([b15cb3c](https://github.com/tux86/awssesh/commit/b15cb3c01dc8de09f6dc9ae591d465af0101dcdf))
 
+## [2.3.0](https://github.com/tux86/awssesh/compare/v2.2.3...v2.3.0) (2026-12-15)
+
+
+### Features
+
+* **cli:** announce stayin, the successor to awssesh ([#31](https://github.com/tux86/awssesh/issues/31)) ([d81658d](https://github.com/tux86/awssesh/commit/d81658d29dc7aa2c544d90a35102f44cef5270f9))
+
 ## [2.2.3](https://github.com/tux86/awssesh/compare/v2.2.2...v2.2.3) (2026-10-15)
 
 
