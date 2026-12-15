@@ -157,3 +157,19 @@ test("Esc leaves the account browser without needing a login at all", async () =
   expect(lastFrame()).not.toContain("choose an account");
   unmount();
 });
+
+test("the status row says where awssesh has gone, and gives way to a message", async () => {
+  await cacheToken(new Date(Date.now() + 3_600_000));
+
+  const { stdin, lastFrame, unmount } = render(<Awssesh />);
+  await waitForFrame(lastFrame, "PROFILE");
+  expect(lastFrame()).toContain("awssesh is now stayin");
+  expect(lastFrame()).toContain("https://github.com/tux86/stayin");
+
+  // What the user just did matters more for the few seconds it is shown.
+  stdin.write("a");
+  await waitForFrame(lastFrame, "auto-refresh on for dev");
+  expect(lastFrame()).not.toContain("awssesh is now stayin");
+
+  unmount();
+});

@@ -1,5 +1,14 @@
 # awssesh
 
+> [!WARNING]
+> **awssesh is deprecated. Its successor is [stayin](https://github.com/tux86/stayin).**
+>
+> stayin is a new tool, written in Rust, built on a wider idea: one dashboard that keeps every credential alive, whatever it comes from. AWS is the first provider, and the design leaves room for Kubernetes, other clouds and registry tokens.
+>
+> What you get today: a single fast binary with no Node or Bun to install, sessions kept alive without the dashboard open (`stayin watch`), and a clearer dashboard. Your profiles and ⟳ settings carry over, and the commands you know (`status`, `refresh`, `export`, `exec`) still work there.
+>
+> awssesh keeps working and will get fixes for serious bugs only. New work happens in stayin.
+
 Keep your AWS SSO credentials fresh — automatically. A fast terminal dashboard that auto-refreshes your pinned profiles while it's open.
 
 [![npm version](https://img.shields.io/npm/v/awssesh)](https://www.npmjs.com/package/awssesh)

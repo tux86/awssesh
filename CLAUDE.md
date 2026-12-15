@@ -2,6 +2,8 @@
 
 ## Project Overview
 
+> **Deprecated.** awssesh is succeeded by [stayin](https://github.com/tux86/stayin), a new tool written in Rust that keeps any expiring credential alive (AWS first). This repo only takes fixes for serious bugs. The notice users see lives in `src/deprecation.ts`.
+
 **awssesh** — Interactive AWS SSO credential manager — a terminal CLI built with Bun + React + Ink.
 
 It manages every `~/.aws/config` profile with a session that expires: SSO profiles, and `role_arn` + `source_profile` chains (with `mfa_serial` support). Credentials reach other tools three ways: the credentials file, `awssesh exec`, and `awssesh export --json` as a `credential_process`.
@@ -16,6 +18,7 @@ awssesh is a single-process TUI. While open it auto-refreshes the ⟳ (pinned) p
 awssesh/
 ├── src/
 │   ├── version.ts             # VERSION + semver-aware update check
+│   ├── deprecation.ts         # The "awssesh is now stayin" notice, written once
 │   ├── aws/                   # Shared AWS logic (UI-agnostic)
 │   │   ├── paths.ts           # ~/.aws file locations (resolved per call)
 │   │   ├── profiles.ts        # Profile union (sso | assume) + config read/write
