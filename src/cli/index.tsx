@@ -14,8 +14,11 @@ import { renderApp } from "./components/index.js";
 import { enterAltScreen } from "./altScreen.js";
 import { Awssesh } from "./tui/Awssesh.js";
 import { VERSION } from "../version.js";
+import { SUCCESSOR_NAME, SUCCESSOR_URL, printDeprecationNotice } from "../deprecation.js";
 
 const HELP = `awssesh — interactive AWS SSO credential manager
+
+Deprecated: awssesh is now ${SUCCESSOR_NAME} — ${SUCCESSOR_URL}
 
 Usage:
   awssesh                        launch the interactive TUI
@@ -54,6 +57,9 @@ async function launchTui(): Promise<void> {
   } finally {
     leaveAltScreen();
   }
+  // Said once more where it stays readable: the dashboard's own line is gone
+  // with the alternate screen.
+  printDeprecationNotice();
   process.exit(0);
 }
 
@@ -66,18 +72,26 @@ async function main(): Promise<void> {
     case "help":
       process.stdout.write(HELP);
       return;
-    case "status":
-      process.exit(await runStatus());
+    case "status": {
+      const code = await runStatus();
+      printDeprecationNotice();
+      process.exit(code);
       return;
+    }
     case "export":
       process.exit(await runExport(parsed.profile, parsed.json));
       return;
     case "exec":
       process.exit(await runExec(parsed.profile, parsed.command));
       return;
-    case "refresh":
-      process.exit(await runRefresh(parsed.profile));
+    // Only the commands a person runs by hand say so. `export` and `exec` are
+    // called by scripts and by credential_process, often many times a minute.
+    case "refresh": {
+      const code = await runRefresh(parsed.profile);
+      printDeprecationNotice();
+      process.exit(code);
       return;
+    }
     case "error":
       process.stderr.write(parsed.message + "\n");
       process.stderr.write("\n" + HELP);

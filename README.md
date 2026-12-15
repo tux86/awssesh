@@ -1,5 +1,12 @@
 # awssesh
 
+> [!WARNING]
+> **awssesh is deprecated. It has been rewritten as [stayin](https://github.com/tux86/stayin).**
+>
+> stayin is a single fast binary with the same dashboard and more: it keeps sessions alive without the dashboard open (`stayin watch`), and it is built to cover more than AWS. Your profiles and ⟳ settings carry over, and the commands you know (`status`, `refresh`, `export`, `exec`) still work there.
+>
+> awssesh keeps working and will get fixes for serious bugs only. New work happens in stayin.
+
 Keep your AWS SSO credentials fresh — automatically. A fast terminal dashboard that auto-refreshes your pinned profiles while it's open.
 
 [![npm version](https://img.shields.io/npm/v/awssesh)](https://www.npmjs.com/package/awssesh)

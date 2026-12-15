@@ -31,6 +31,7 @@ import { getConsoleSigninUrl } from "../../aws/console.js";
 import { copyToClipboard } from "../../aws/utils.js";
 import { loadSettings, saveSettings, type AppSettings } from "../../aws/settings.js";
 import { VERSION, checkForUpdate } from "../../version.js";
+import { DEPRECATION_SHORT } from "../../deprecation.js";
 
 type ViewState = "dashboard" | "details" | "settings" | "accounts";
 
@@ -412,6 +413,15 @@ export function Awssesh() {
       items.push(
         <Text key="message" color={color}>
           {message.text}
+        </Text>,
+      );
+    }
+    // The row has room for one line. A message about what the user just did
+    // comes first; the rest of the time it says where awssesh has gone.
+    if (items.length === 0) {
+      items.push(
+        <Text key="deprecated" color="yellow">
+          {`⚠ ${DEPRECATION_SHORT}`}
         </Text>,
       );
     }
