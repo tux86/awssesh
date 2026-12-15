@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-> **Deprecated.** awssesh has been rewritten as [stayin](https://github.com/tux86/stayin) (Rust). This repo only takes fixes for serious bugs. The notice users see lives in `src/deprecation.ts`.
+> **Deprecated.** awssesh is succeeded by [stayin](https://github.com/tux86/stayin), a new tool written in Rust that keeps any expiring credential alive (AWS first). This repo only takes fixes for serious bugs. The notice users see lives in `src/deprecation.ts`.
 
 **awssesh** — Interactive AWS SSO credential manager — a terminal CLI built with Bun + React + Ink.
 

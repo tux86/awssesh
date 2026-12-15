@@ -1,6 +1,6 @@
 /**
- * awssesh has a successor. Everything that tells the user so reads from here,
- * so the name and the address are written once.
+ * awssesh has a successor: stayin, a new tool rather than a port. Everything
+ * that tells the user so reads from here, so the wording is written once.
  */
 
 export const SUCCESSOR_NAME = "stayin";
@@ -15,9 +15,10 @@ export const DEPRECATION_SHORT = `awssesh is now ${SUCCESSOR_NAME} → ${SUCCESS
  */
 export function deprecationNotice(): string {
   return [
-    `awssesh is deprecated: it has been rewritten as ${SUCCESSOR_NAME}, a single fast binary.`,
+    `awssesh is deprecated. Its successor is ${SUCCESSOR_NAME}: a new tool, written in Rust,`,
+    `that keeps every credential alive from one dashboard. AWS today, more to come.`,
     `Your profiles and ⟳ settings carry over, and the same commands still work.`,
-    `Install it from ${SUCCESSOR_URL}`,
+    `Get it at ${SUCCESSOR_URL}`,
   ].join("\n");
 }
 

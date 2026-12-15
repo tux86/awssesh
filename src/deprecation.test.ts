@@ -4,6 +4,8 @@ import { DEPRECATION_SHORT, SUCCESSOR_URL, deprecationNotice, printDeprecationNo
 test("the notice names the successor and where to get it", () => {
   expect(deprecationNotice()).toContain("deprecated");
   expect(deprecationNotice()).toContain("stayin");
+  // A new tool, not a port: say what it is and what it is written in.
+  expect(deprecationNotice()).toContain("a new tool, written in Rust");
   expect(deprecationNotice()).toContain(SUCCESSOR_URL);
 });
 
